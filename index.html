@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Interior Design Studio - Advanced CSS3</title>
+
+
+<style>
+
+/* ================================
+   GENERAL STYLING
+   ================================ */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f5f1eb;
+    color:#333;
+    line-height:1.6;
+}
+
+header{
+    background:#5c4033;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+header h1{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+header p{
+    font-size:17px;
+}
+
+main{
+    width:90%;
+    max-width:1000px;
+    margin:30px auto;
+}
+
+section{
+    background:white;
+    padding:25px;
+    margin-bottom:25px;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.12);
+}
+
+h2{
+    color:#5c4033;
+    margin-bottom:15px;
+    border-bottom:2px solid #c49a6c;
+    padding-bottom:8px;
+}
+
+
+/* =================================
+   1. ROUNDED CORNERS
+   ================================= */
+
+.rounded-box{
+
+    width:100%;
+
+    padding:30px;
+
+    margin:15px 0;
+
+    background-color:#e8d8c3;
+
+    border:3px solid #8b6f47;
+
+    border-radius:15px 50px 30px 5px;
+
+    text-align:center;
+
+    color:#5c4033;
+
+    font-weight:bold;
+}
+
+
+/* =================================
+   2. BORDER IMAGE
+   ================================= */
+
+.border-img-box{
+
+    width:100%;
+
+    padding:30px;
+
+    margin:15px 0;
+
+    border:20px solid transparent;
+
+    /*
+    Border image demonstration.
+    */
+
+    border-image:
+    url("https://picsum.photos/100/100?random=10")
+    30 round;
+
+    text-align:center;
+
+    background:#fffaf5;
+
+}
+
+
+/* =================================
+   3. MULTIPLE BACKGROUNDS
+   ================================= */
+
+#example1{
+
+    width:100%;
+
+    height:250px;
+
+    margin:15px 0;
+
+    border:2px solid #8b6f47;
+
+    /*
+    First image = decorative interior image
+    Second image = background texture
+    */
+
+    background-image:
+    url("https://picsum.photos/250/180?random=11"),
+    url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+
+    background-position:
+    right bottom,
+    left top;
+
+    background-repeat:
+    no-repeat,
+    repeat;
+
+    background-color:#eee2d2;
+
+}
+
+
+/* =================================
+   4. BACKGROUND SIZE
+   ================================= */
+
+#div1{
+
+    width:100%;
+
+    height:220px;
+
+    margin:15px 0;
+
+    border:2px solid #8b6f47;
+
+    background-image:
+    url("https://picsum.photos/300/200?random=12");
+
+    background-size:150px 100px;
+
+    background-repeat:no-repeat;
+
+    background-position:center;
+
+    background-color:#eee2d2;
+
+}
+
+
+/* =================================
+   5. PSEUDO CLASSES ON FORM INPUTS
+   ================================= */
+
+.design-form{
+
+    background:#f9f5ef;
+
+    padding:20px;
+
+    border-radius:10px;
+
+}
+
+.design-form label{
+
+    display:block;
+
+    margin-bottom:5px;
+
+    color:#5c4033;
+
+    font-weight:bold;
+
+}
+
+.design-form input{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-bottom:15px;
+
+    border:2px solid #ccc;
+
+    border-radius:6px;
+
+    font-size:15px;
+
+}
+
+
+/* :focus */
+
+.design-form input:focus{
+
+    border:3px solid red;
+
+    background-color:#e9ffe9;
+
+    outline:none;
+
+}
+
+
+/* :required */
+
+.design-form input:required{
+
+    border:3px solid blue;
+
+    background-color:lightyellow;
+
+}
+
+
+/* :invalid */
+
+.design-form input[type="email"]:invalid{
+
+    color:red;
+
+}
+
+
+/* :valid */
+
+.design-form input[type="email"]:valid{
+
+    color:blue;
+
+}
+
+
+/* =================================
+   6. ADJACENT SIBLING COMBINATOR (+)
+   ================================= */
+
+.design-table{
+
+    border-collapse:collapse;
+
+    width:100%;
+
+    margin:15px 0;
+
+}
+
+.design-table,
+.design-table td{
+
+    border:1px solid #777;
+
+}
+
+.design-table td{
+
+    padding:15px;
+
+    text-align:center;
+
+}
+
+
+/* Image is faded initially */
+
+.itemImg{
+
+    opacity:0.2;
+
+    transition:opacity 0.3s ease;
+
+}
+
+
+/*
+When the user hovers over the design name,
+the immediately following image becomes visible.
+*/
+
+.itemName:hover + .itemImg{
+
+    opacity:1;
+
+}
+
+
+/* =================================
+   7. NTH-CHILD(ODD) / NTH-CHILD(EVEN)
+   ================================= */
+
+#stripedTable{
+
+    border-collapse:collapse;
+
+    width:100%;
+
+    margin:15px 0;
+
+}
+
+#stripedTable,
+#stripedTable td{
+
+    border:1px solid #777;
+
+}
+
+#stripedTable td{
+
+    padding:12px;
+
+}
+
+
+/* Odd rows */
+
+#stripedTable tr:nth-child(odd){
+
+    background-color:#f2f2f2;
+
+}
+
+
+/* Even rows */
+
+#stripedTable tr:nth-child(even){
+
+    background-color:#dbeeff;
+
+}
+
+
+/* Hover effect */
+
+#stripedTable tr:hover{
+
+    background-color:#ffd966;
+
+}
+
+
+/* Footer */
+
+footer{
+
+    background:#33251f;
+
+    color:white;
+
+    text-align:center;
+
+    padding:25px;
+
+}
+
+
+/* Responsive Design */
+
+@media screen and (max-width:600px){
+
+    header h1{
+        font-size:24px;
+    }
+
+    main{
+        width:95%;
+    }
+
+    section{
+        padding:18px;
+    }
+
+    #example1{
+        height:200px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- Header -->
+
+<header>
+
+<h1>Elegant Spaces Interior Design Studio</h1>
+
+<p>Advanced CSS3 Interior Design Showcase</p>
+
+</header>
+
+
+<main>
+
+
+<!-- =================================
+     1. ROUNDED CORNERS
+     ================================= -->
+
+<section>
+
+<h2>1. Rounded Corners</h2>
+
+<p>
+Our design studio uses rounded corners to create
+a soft and elegant visual appearance.
+</p>
+
+<div class="rounded-box">
+
+Modern Interior Design
+
+<br>
+
+border-radius: 15px 50px 30px 5px;
+
+</div>
+
+</section>
+
+
+<!-- =================================
+     2. BORDER IMAGE
+     ================================= -->
+
+<section>
+
+<h2>2. Border Image</h2>
+
+<p>
+The border-image property is used to create a
+decorative border around the interior design box.
+</p>
+
+<div class="border-img-box">
+
+<h3>Luxury Interior Collection</h3>
+
+<p>
+Creative spaces with elegant furniture,
+lighting and modern decorations.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =================================
+     3. MULTIPLE BACKGROUNDS
+     ================================= -->
+
+<section>
+
+<h2>3. Multiple Backgrounds</h2>
+
+<p>
+Two background images are applied to the same
+element. The interior image appears at the
+bottom-right while the texture repeats in
+the background.
+</p>
+
+<div id="example1"></div>
+
+</section>
+
+
+<!-- =================================
+     4. BACKGROUND SIZE
+     ================================= -->
+
+<section>
+
+<h2>4. Background Size</h2>
+
+<p>
+The background image is resized to a specific
+width and height using the background-size property.
+</p>
+
+<div id="div1"></div>
+
+</section>
+
+
+<!-- =================================
+     5. PSEUDO CLASSES
+     ================================= -->
+
+<section>
+
+<h2>5. Pseudo Classes on Form Inputs</h2>
+
+<p>
+Enter your details below to request an interior
+design consultation.
+</p>
+
+<form class="design-form">
+
+<label for="name">
+Client Name (Required)
+</label>
+
+<input
+type="text"
+id="name"
+placeholder="Enter your name"
+required>
+
+
+<label for="email">
+Email Address
+</label>
+
+<input
+type="email"
+id="email"
+placeholder="name@example.com">
+
+</form>
+
+<p>
+<strong>Try it:</strong>
+Click the Name field to see the
+<code>:focus</code> effect.
+Type an invalid and valid email address
+to see <code>:invalid</code> and
+<code>:valid</code>.
+</p>
+
+</section>
+
+
+<!-- =================================
+     6. ADJACENT SIBLING SELECTOR
+     ================================= -->
+
+<section>
+
+<h2>6. Adjacent Sibling Selector (+)</h2>
+
+<p>
+Hover over the interior design name.
+The image immediately following it
+will become fully visible.
+</p>
+
+
+<table class="design-table">
+
+<tr>
+
+<td class="itemName">
+Living Room Design
+</td>
+
+<td class="itemImg">
+
+<img
+src="https://picsum.photos/100/70?random=20"
+width="100"
+alt="Living Room Interior">
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td class="itemName">
+Luxury Bedroom
+</td>
+
+<td class="itemImg">
+
+<img
+src="https://picsum.photos/100/70?random=21"
+width="100"
+alt="Luxury Bedroom Interior">
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td class="itemName">
+Modern Kitchen
+</td>
+
+<td class="itemImg">
+
+<img
+src="https://picsum.photos/100/70?random=22"
+width="100"
+alt="Modern Kitchen Interior">
+
+</td>
+
+</tr>
+
+</table>
+
+</section>
+
+
+<!-- =================================
+     7. NTH-CHILD
+     ================================= -->
+
+<section>
+
+<h2>7. nth-child(odd) / nth-child(even)</h2>
+
+<p>
+The table demonstrates alternating row colours
+using the <code>:nth-child()</code> pseudo-class.
+Hover over a row to see the hover effect.
+</p>
+
+
+<table id="stripedTable">
+
+<tr>
+
+<td>
+Modern Living Room
+</td>
+
+<td>
+Contemporary
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+Luxury Bedroom
+</td>
+
+<td>
+Luxury
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+Modular Kitchen
+</td>
+
+<td>
+Modern
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+Office Interior
+</td>
+
+<td>
+Minimalist
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+Dining Room
+</td>
+
+<td>
+Traditional
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+Studio Apartment
+</td>
+
+<td>
+Industrial
+</td>
+
+</tr>
+
+</table>
+
+</section>
+
+
+</main>
+
+
+<!-- Footer -->
+
+<footer>
+
+<h3>Elegant Spaces Interior Design Studio</h3>
+
+<p>
+Advanced CSS3 Webpage Design
+</p>
+
+<p>
+© 2026 All Rights Reserved
+</p>
+
+</footer>
+
+
+</body>
+
+</html>
